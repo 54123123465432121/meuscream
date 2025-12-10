@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Curiosidades Scream</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #eee;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 40px 20px;
+            text-align: center;
+            background: #111;
+            border-bottom: 1px solid #333;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin: 0;
+            animation: piscarTitulo 2s infinite;
+        }
+
+        @keyframes piscarTitulo {
+            0% { color: #fff; }
+            50% { color: #e50914; }
+            100% { color: #fff; }
+        }
+
+        nav {
+            margin-top: 20px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #e50914;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px red;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .curiosidade {
+            background: #111;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #222;
+            transition: transform 0.3s;
+        }
+
+        .curiosidade:hover {
+            transform: scale(1.03);
+        }
+
+        .curiosidade h2 {
+            margin-top: 0;
+            color: #e50914;
+        }
+
+        #toggle-btn {
+            background: #e50914;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* Tema vermelho sangue */
+        .tema-vermelho {
+            background-color: #300;
+            color: #fff;
+        }
+
+        .tema-vermelho header {
+            background: #400;
+        }
+
+        /* Ghostface piscando */
+        #ghost-img {
+            width: 100%;
+            border-radius: 8px;
+            animation: piscar 1s infinite;
+        }
+
+        @keyframes piscar {
+            0% { opacity: 1; }
+            50% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- MÚSICA DE FUNDO -->
+<audio autoplay loop>
+    <source src="https://www.dropbox.com/scl/fi/0sjm9z5p8lq0ck8qm8h1a/scream-theme.mp3?raw=1" type="audio/mp3">
+</audio>
+
+<header>
+    <h1>Scream – Curiosidades Sinistras, feito por LUCAS🔪</h1>
+
+    <nav>
+        <a href="#">Início</a>
+        <a href="#">Assassinos</a>
+        <a href="#">Vítimas</a>
+        <a href="#">Erros do Filme</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <button id="toggle-btn">Ativar Modo Vermelho Sangue</button>
+
+    <div class="curiosidade">
+        <h2>1. A máscara foi descoberta por acaso</h2>
+        <p>Ela foi achada numa loja de fantasias aleatória. O resto virou história (e trauma coletivo).</p>
+        <img id="ghost-img" src="ghostface.png">
+    </div>
+
+    <div class="curiosidade">
+        <h2>2. O nome original era "Scary Movie"</h2>
+        <p>Sim, o nome da paródia. A vida tem humor próprio.</p>
+    </div>
+
+    <div class="curiosidade">
+        <h2>3. Ghostface não é uma pessoa só</h2>
+        <p>Cada filme tem um assassino diferente usando a máscara. Tipo uma franquia de estagiários do mal.</p>
+    </div>
+
+</div>
+
+<script>
+    const btn = document.getElementById("toggle-btn");
+
+    btn.addEventListener("click", () => {
+        document.body.classList.toggle("tema-vermelho");
+
+        if (document.body.classList.contains("tema-vermelho")) {
+            btn.textContent = "Desativar Modo Vermelho Sangue";
+        } else {
+            btn.textContent = "Ativar Modo Vermelho Sangue";
+        }
+    });
+</script>
+
+</body>
+</html>
